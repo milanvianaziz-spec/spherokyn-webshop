@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kontaktieren Sie die Spherokyn GmbH in Wien, Tokyo oder San Jose.">
+  <title>Kontakt & Standorte | Spherokyn GmbH – Hyper Globe OS</title>
+  <link rel="icon" type="image/jpeg" href="assets/img/Bildmarke.jpg">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Direkt zum Hauptinhalt springen</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link" aria-label="Spherokyn Startseite">
+        <img src="assets/img/Bildmarke.jpg" alt="" width="44" height="44" class="brand-logo" aria-hidden="true">
+        <span class="brand-text">
+          <span class="brand-name">Spherokyn</span>
+          <span class="brand-sub">Hyper Globe OS</span>
+        </span>
+      </a>
+
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav">
+        <span class="sr-only">Menü öffnen oder schließen</span>
+        <span aria-hidden="true">☰ Menü</span>
+      </button>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Hauptnavigation">
+        <ul>
+          <li><a href="index.html">Shop & Produkt</a></li>
+          <li><a href="about.html">About Us & Marken</a></li>
+          <li><a href="lizenz.html">Lizenz</a></li>
+          <li><a href="kontakt.html" aria-current="page">Kontakt</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-outline cart-trigger" id="open-cart-btn" aria-haspopup="dialog" aria-controls="cart-dialog">
+          <span aria-hidden="true">🛒</span>
+          <span>Warenkorb</span>
+          <span class="cart-badge" id="cart-count" aria-live="polite">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Enterprise Support &amp; Vertrieb (Aufgabe 6)</span>
+        <h1>Kontakt &amp; Standorte</h1>
+        <p class="lead">
+          Haben Sie Fragen zur Lizenzierung von Hyper Globe OS, zur API-Anbindung oder zu Hardware-Zertifizierungen? Unser B2B-Team unterstützt Sie weltweit.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container split-grid">
+        <div>
+          <h2>Direkter Kontakt</h2>
+          <div class="card contact-info-card">
+            <h3>Spherokyn GmbH – Zentrale Wien</h3>
+            <p>
+              <strong>Adresse:</strong> Am Belvedere 10, 1100 Wien, Österreich<br>
+              <strong>Telefon:</strong> +43 1 555 0199-0<br>
+              <strong>Enterprise Sales:</strong> <a href="mailto:sales@spherokyn.example">sales@spherokyn.example</a><br>
+              <strong>Technischer Support:</strong> <a href="mailto:support@spherokyn.example">support@spherokyn.example</a><br>
+              <strong>Supportzeiten:</strong> Mo–Fr 08:00–18:00 Uhr (CET) · 24/7 Notfall-Hotline für Jahreslizenz-Kunden
+            </p>
+          </div>
+
+          <div class="card contact-info-card">
+            <h3>Internationale Niederlassungen</h3>
+            <ul class="feature-list">
+              <li><strong>Tokyo Office:</strong> Shibuya Scramble Square 24F, 2-24-12 Shibuya, Tokyo 150-6124, Japan</li>
+              <li><strong>San Jose Office:</strong> 2001 North First Street, Suite 400, San Jose, CA 95131, USA</li>
+            </ul>
+          </div>
+        </div>
+
+        <div>
+          <h2>Nachricht senden (Gemocktes Kontaktformular)</h2>
+          <form id="contact-form" class="card form-card" novalidate>
+            <p class="form-hint">Pflichtfelder sind mit <span aria-hidden="true">*</span><span class="sr-only">einem Sternchen</span> gekennzeichnet.</p>
+
+            <div class="form-group">
+              <label for="c-name">Ihr Name <span aria-hidden="true">*</span></label>
+              <input type="text" id="c-name" name="name" required aria-required="true" autocomplete="name" placeholder="Vor- und Nachname">
+            </div>
+
+            <div class="form-group">
+              <label for="c-company">Unternehmen / Institution <span aria-hidden="true">*</span></label>
+              <input type="text" id="c-company" name="company" required aria-required="true" autocomplete="organization" placeholder="Name Ihres Unternehmens">
+            </div>
+
+            <div class="form-group">
+              <label for="c-email">Geschäftliche E-Mail-Adresse <span aria-hidden="true">*</span></label>
+              <input type="email" id="c-email" name="email" required aria-required="true" autocomplete="email" placeholder="name@unternehmen.at">
+            </div>
+
+            <div class="form-group">
+              <label for="c-topic">Anliegen</label>
+              <select id="c-topic" name="topic">
+                <option value="sales">Enterprise-Lizenzierung &amp; Volumenrabatte</option>
+                <option value="tech">Technische Integration &amp; Hardware-Kompatibilität</option>
+                <option value="accessibility">Feedback zur Barrierefreiheit</option>
+                <option value="other">Allgemeine Anfrage</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="c-message">Ihre Nachricht <span aria-hidden="true">*</span></label>
+              <textarea id="c-message" name="message" rows="5" required aria-required="true" placeholder="Beschreiben Sie kurz Ihr Projekt oder Ihre Frage zu Hyper Globe OS..."></textarea>
+            </div>
+
+            <div class="form-group checkbox-group">
+              <input type="checkbox" id="c-privacy" name="privacy" required aria-required="true">
+              <label for="c-privacy">
+                Ich stimme zu, dass meine Angaben zur Beantwortung meiner Anfrage gemäß der <a href="datenschutz.html">Datenschutzerklärung</a> verarbeitet werden. <span aria-hidden="true">*</span>
+              </label>
+            </div>
+
+            <div id="contact-error" class="alert alert-error" role="alert" hidden></div>
+            <div id="contact-success" class="alert alert-success" role="status" aria-live="polite" hidden></div>
+
+            <button type="submit" class="btn btn-primary btn-block">Anfrage absenden</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="footer-brand-head">
+          <img src="assets/img/Bildmarke.jpg" alt="" width="36" height="36" class="brand-logo" aria-hidden="true">
+          <strong>Spherokyn GmbH</strong>
+        </div>
+        <p>Enterprise-Betriebssystem für holografische 3D-Modellprojektion und physisch-haptische Datenmanipulation.</p>
+        <p class="footer-locations">Standorte: Wien (HQ) · Tokyo · San Jose (CA)</p>
+      </div>
+
+      <nav aria-label="Rechtliche Informationen und Service">
+        <h2 class="footer-heading">Rechtliches &amp; Dokumentation</h2>
+        <ul class="footer-links">
+          <li><a href="impressum.html">Impressum (§ 24 MedienG)</a></li>
+          <li><a href="datenschutz.html">Datenschutz</a></li>
+          <li><a href="lizenz.html">Lizenzbedingungen</a></li>
+          <li><a href="barrierefreiheit.html">Barrierefreiheit</a></li>
+          <li><a href="urheberrecht.html">Urheberrecht & Lizenzen</a></li>
+          <li><a href="kontakt.html" aria-current="page">Kontakt</a></li>
+          <li><button type="button" class="link-button" id="open-cookie-settings">Cookie-Einstellungen</button></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Spherokyn GmbH. Alle Rechte vorbehalten. Wortmarke „Spherokyn“ · Produkt „Hyper Globe OS“.</p>
+      <p class="footer-note">Hinweis: Dies ist ein statischer Demonstrations-Webshop im Rahmen einer Universitätsübung (gemockter Bestellprozess).</p>
+    </div>
+  </footer>
+
+  <!-- Barrierefreies Warenkorb- & Checkout-Modal -->
+  <dialog id="cart-dialog" class="modal-dialog" aria-labelledby="cart-dialog-title">
+    <div class="modal-header">
+      <h2 id="cart-dialog-title">Ihr B2B-Lizenzwarenkorb</h2>
+      <button type="button" class="btn-icon" id="close-cart-btn" aria-label="Warenkorb schließen">&times;</button>
+    </div>
+    <div class="modal-body" id="cart-body">
+      <p id="cart-empty-msg">Ihr Warenkorb ist derzeit leer. Wählen Sie auf der Startseite ein Abonnement für Hyper Globe OS aus.</p>
+      <div id="cart-items-container" hidden>
+        <ul class="cart-list" id="cart-list"></ul>
+        <div class="cart-summary">
+          <div class="summary-row">
+            <span>Zwischensumme (netto):</span>
+            <strong id="cart-subtotal">0,00 €</strong>
+          </div>
+          <div class="summary-row">
+            <span>USt. (20 % AT):</span>
+            <span id="cart-tax">0,00 €</span>
+          </div>
+          <div class="summary-row summary-total">
+            <span>Gesamtbetrag (brutto):</span>
+            <strong id="cart-total">0,00 €</strong>
+          </div>
+        </div>
+
+        <form id="checkout-form" class="checkout-form" novalidate>
+          <h3>Unternehmensdaten (Mock-Checkout)</h3>
+          <p class="form-hint">Pflichtfelder sind mit <span aria-hidden="true">*</span><span class="sr-only">einem Sternchen</span> gekennzeichnet.</p>
+
+          <div class="form-group">
+            <label for="co-company">Unternehmensname <span aria-hidden="true">*</span></label>
+            <input type="text" id="co-company" name="company" required aria-required="true" autocomplete="organization" placeholder="z. B. Alpine Research Labs GmbH">
+          </div>
+
+          <div class="form-group">
+            <label for="co-email">Geschäftliche E-Mail-Adresse <span aria-hidden="true">*</span></label>
+            <input type="email" id="co-email" name="email" required aria-required="true" autocomplete="email" placeholder="einkauf@unternehmen.at">
+          </div>
+
+          <div class="form-group">
+            <label for="co-vat">UID-Nummer (optional)</label>
+            <input type="text" id="co-vat" name="vat" placeholder="z. B. ATU12345678">
+          </div>
+
+          <div class="form-group checkbox-group">
+            <input type="checkbox" id="co-terms" name="terms" required aria-required="true">
+            <label for="co-terms">
+              Ich akzeptiere die <a href="lizenz.html">B2B-Lizenzbedingungen</a> und habe die <a href="datenschutz.html">Datenschutzerklärung</a> zur Kenntnis genommen. <span aria-hidden="true">*</span>
+            </label>
+          </div>
+
+          <div id="checkout-error" class="alert alert-error" role="alert" hidden></div>
+
+          <div class="modal-actions">
+            <button type="button" class="btn btn-outline" id="clear-cart-btn">Warenkorb leeren</button>
+            <button type="submit" class="btn btn-primary">Kostenpflichtig bestellen (Mock)</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="checkout-success" class="alert alert-success" role="status" aria-live="polite" hidden></div>
+    </div>
+  </dialog>
+
+  <!-- Barrierefreies Cookie-Banner -->
+  <aside id="cookie-banner" class="cookie-banner" aria-label="Cookie-Einstellungen" hidden>
+    <div class="container cookie-inner">
+      <div class="cookie-text">
+        <h2>Datenschutz &amp; Cookie-Präferenzen</h2>
+        <p>Wir verwenden technisch notwendige Speichermechanismen (für Ihren Warenkorb) sowie optionale, gemockte Analyse-Cookies zur Verbesserung unseres Webshops. Details finden Sie in unserer <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+      </div>
+      <div class="cookie-actions">
+        <button type="button" class="btn btn-outline" id="cookie-essential-btn">Nur Notwendige</button>
+        <button type="button" class="btn btn-primary" id="cookie-accept-btn">Alle akzeptieren</button>
+      </div>
+    </div>
+  </aside>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

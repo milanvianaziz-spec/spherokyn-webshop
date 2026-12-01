@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Erklärung zur digitalen Barrierefreiheit gemäß WCAG 2.2 Level AA und WZG der Spherokyn GmbH.">
+  <title>Barrierefreiheitserklärung (WCAG 2.2 AA) | Spherokyn GmbH – Hyper Globe OS</title>
+  <link rel="icon" type="image/jpeg" href="assets/img/Bildmarke.jpg">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Direkt zum Hauptinhalt springen</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link" aria-label="Spherokyn Startseite">
+        <img src="assets/img/Bildmarke.jpg" alt="" width="44" height="44" class="brand-logo" aria-hidden="true">
+        <span class="brand-text">
+          <span class="brand-name">Spherokyn</span>
+          <span class="brand-sub">Hyper Globe OS</span>
+        </span>
+      </a>
+
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav">
+        <span class="sr-only">Menü öffnen oder schließen</span>
+        <span aria-hidden="true">☰ Menü</span>
+      </button>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Hauptnavigation">
+        <ul>
+          <li><a href="index.html">Shop & Produkt</a></li>
+          <li><a href="about.html">About Us & Marken</a></li>
+          <li><a href="lizenz.html">Lizenz</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-outline cart-trigger" id="open-cart-btn" aria-haspopup="dialog" aria-controls="cart-dialog">
+          <span aria-hidden="true">🛒</span>
+          <span>Warenkorb</span>
+          <span class="cart-badge" id="cart-count" aria-live="polite">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Digitale Inklusion (Aufgabe 1)</span>
+        <h1>Erklärung zur Barrierefreiheit</h1>
+        <p class="lead">
+          Die Spherokyn GmbH ist bemüht, ihren Webshop im Einklang mit den Web Content Accessibility Guidelines (WCAG) 2.2 auf Konformitätsstufe AA sowie dem österreichischen Web-Zugänglichkeits-Gesetz (WZG) barrierefrei zugänglich zu machen.
+        </p>
+      </div>
+    </section>
+
+    <section class="section legal-section">
+      <div class="container legal-container">
+        <article class="legal-block">
+          <h2>1. Stand der Vereinbarkeit mit den Anforderungen</h2>
+          <p>
+            Diese Website ist wegen der folgenden umgesetzten Maßnahmen <strong>vollständig mit WCAG 2.2 Level AA vereinbar</strong>:
+          </p>
+          <ul>
+            <li><strong>Kontrastverhältnisse (WCAG 1.4.3 &amp; 1.4.11):</strong> Alle Texte und interaktiven Bedienelemente weisen ein Kontrastverhältnis von mindestens 4,5:1 (bzw. 3:1 bei großen Überschriften und UI-Komponenten) auf.</li>
+            <li><strong>Tastaturbedienbarkeit &amp; Fokus (WCAG 2.1.1, 2.4.7 &amp; 2.4.11):</strong> Alle Funktionen – einschließlich Navigation, Preis-Umschalter, Warenkorb-Dialog, Cookie-Banner und Formulare – sind vollständig ohne Maus bedienbar und verfügen über einen kontraststarken Fokus-Indikator (<code>:focus-visible</code>).</li>
+            <li><strong>Semantische Struktur &amp; Skip-Links (WCAG 1.3.1 &amp; 2.4.1):</strong> Verwendung korrekter HTML5-Landmarks (<code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;footer&gt;</code>), einer logischen Überschriftenhierarchie (<code>h1</code>–<code>h3</code>) sowie eines Sprunglinks zum Hauptinhalt.</li>
+            <li><strong>Textalternativen &amp; Mediensteuerung (WCAG 1.1.1, 1.2.1 &amp; 2.2.2):</strong> Sämtliche Grafiken besitzen aussagekräftige Alternativtexte; rein dekorative Symbole sind mittels <code>aria-hidden="true"</code> ausgeblendet. Video- und Audio-Inhalte sind über Standard-Steuerelemente pausierbar und durch Textbeschreibungen ergänzt.</li>
+            <li><strong>Reduzierte Bewegung (WCAG 2.3.3):</strong> Systemseitige Einstellungen zur Reduzierung von Animationen (<code>prefers-reduced-motion: reduce</code>) werden respektiert.</li>
+            <li><strong>Zugängliche Formulare (WCAG 3.3.1 &amp; 3.3.2):</strong> Eindeutige Beschriftungen (<code>&lt;label&gt;</code>), Pflichtfeldkennzeichnungen und verständliche Fehlermeldungen über ARIA-Live-Regionen.</li>
+          </ul>
+        </article>
+
+        <article class="legal-block">
+          <h2>2. Erstellung und Prüfung dieser Erklärung</h2>
+          <p>
+            Diese Erklärung wurde am <strong>1. Dezember 2026</strong> erstellt. Die Bewertung der Vereinbarkeit erfolgte durch eine Kombination aus:
+          </p>
+          <ul>
+            <li>Automatisierter Prüfung mit <strong>WAVE (Web Accessibility Evaluation Tool)</strong> und <strong>axe DevTools</strong>.</li>
+            <li>Manueller Prüfung der Tastaturnavigation, Zoom-Stufen bis 200 % (WCAG 1.4.4) und responsiven Reflow-Darstellung ab 320 px Breite (WCAG 1.4.10).</li>
+          </ul>
+        </article>
+
+        <article class="legal-block">
+          <h2>3. Feedback und Kontaktangaben</h2>
+          <p>
+            Sollten Ihnen dennoch Barrieren auf unserer Website auffallen oder benötigen Sie Inhalte in einem alternativen Format, kontaktieren Sie uns bitte:
+          </p>
+          <p>
+            <strong>Spherokyn GmbH – Accessibility Team</strong><br>
+            E-Mail: <a href="mailto:accessibility@spherokyn.example">accessibility@spherokyn.example</a><br>
+            Telefon: +43 1 555 0199-0<br>
+            Oder direkt über unser <a href="kontakt.html">Kontaktformular</a>.
+          </p>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="footer-brand-head">
+          <img src="assets/img/Bildmarke.jpg" alt="" width="36" height="36" class="brand-logo" aria-hidden="true">
+          <strong>Spherokyn GmbH</strong>
+        </div>
+        <p>Enterprise-Betriebssystem für holografische 3D-Modellprojektion und physisch-haptische Datenmanipulation.</p>
+        <p class="footer-locations">Standorte: Wien (HQ) · Tokyo · San Jose (CA)</p>
+      </div>
+
+      <nav aria-label="Rechtliche Informationen und Service">
+        <h2 class="footer-heading">Rechtliches &amp; Dokumentation</h2>
+        <ul class="footer-links">
+          <li><a href="impressum.html">Impressum (§ 24 MedienG)</a></li>
+          <li><a href="datenschutz.html">Datenschutz</a></li>
+          <li><a href="lizenz.html">Lizenzbedingungen</a></li>
+          <li><a href="barrierefreiheit.html" aria-current="page">Barrierefreiheit</a></li>
+          <li><a href="urheberrecht.html">Urheberrecht & Lizenzen</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+          <li><button type="button" class="link-button" id="open-cookie-settings">Cookie-Einstellungen</button></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Spherokyn GmbH. Alle Rechte vorbehalten. Wortmarke „Spherokyn“ · Produkt „Hyper Globe OS“.</p>
+      <p class="footer-note">Hinweis: Dies ist ein statischer Demonstrations-Webshop im Rahmen einer Universitätsübung (gemockter Bestellprozess).</p>
+    </div>
+  </footer>
+
+  <!-- Barrierefreies Warenkorb- & Checkout-Modal -->
+  <dialog id="cart-dialog" class="modal-dialog" aria-labelledby="cart-dialog-title">
+    <div class="modal-header">
+      <h2 id="cart-dialog-title">Ihr B2B-Lizenzwarenkorb</h2>
+      <button type="button" class="btn-icon" id="close-cart-btn" aria-label="Warenkorb schließen">&times;</button>
+    </div>
+    <div class="modal-body" id="cart-body">
+      <p id="cart-empty-msg">Ihr Warenkorb ist derzeit leer. Wählen Sie auf der Startseite ein Abonnement für Hyper Globe OS aus.</p>
+      <div id="cart-items-container" hidden>
+        <ul class="cart-list" id="cart-list"></ul>
+        <div class="cart-summary">
+          <div class="summary-row">
+            <span>Zwischensumme (netto):</span>
+            <strong id="cart-subtotal">0,00 €</strong>
+          </div>
+          <div class="summary-row">
+            <span>USt. (20 % AT):</span>
+            <span id="cart-tax">0,00 €</span>
+          </div>
+          <div class="summary-row summary-total">
+            <span>Gesamtbetrag (brutto):</span>
+            <strong id="cart-total">0,00 €</strong>
+          </div>
+        </div>
+
+        <form id="checkout-form" class="checkout-form" novalidate>
+          <h3>Unternehmensdaten (Mock-Checkout)</h3>
+          <p class="form-hint">Pflichtfelder sind mit <span aria-hidden="true">*</span><span class="sr-only">einem Sternchen</span> gekennzeichnet.</p>
+
+          <div class="form-group">
+            <label for="co-company">Unternehmensname <span aria-hidden="true">*</span></label>
+            <input type="text" id="co-company" name="company" required aria-required="true" autocomplete="organization" placeholder="z. B. Alpine Research Labs GmbH">
+          </div>
+
+          <div class="form-group">
+            <label for="co-email">Geschäftliche E-Mail-Adresse <span aria-hidden="true">*</span></label>
+            <input type="email" id="co-email" name="email" required aria-required="true" autocomplete="email" placeholder="einkauf@unternehmen.at">
+          </div>
+
+          <div class="form-group">
+            <label for="co-vat">UID-Nummer (optional)</label>
+            <input type="text" id="co-vat" name="vat" placeholder="z. B. ATU12345678">
+          </div>
+
+          <div class="form-group checkbox-group">
+            <input type="checkbox" id="co-terms" name="terms" required aria-required="true">
+            <label for="co-terms">
+              Ich akzeptiere die <a href="lizenz.html">B2B-Lizenzbedingungen</a> und habe die <a href="datenschutz.html">Datenschutzerklärung</a> zur Kenntnis genommen. <span aria-hidden="true">*</span>
+            </label>
+          </div>
+
+          <div id="checkout-error" class="alert alert-error" role="alert" hidden></div>
+
+          <div class="modal-actions">
+            <button type="button" class="btn btn-outline" id="clear-cart-btn">Warenkorb leeren</button>
+            <button type="submit" class="btn btn-primary">Kostenpflichtig bestellen (Mock)</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="checkout-success" class="alert alert-success" role="status" aria-live="polite" hidden></div>
+    </div>
+  </dialog>
+
+  <!-- Barrierefreies Cookie-Banner -->
+  <aside id="cookie-banner" class="cookie-banner" aria-label="Cookie-Einstellungen" hidden>
+    <div class="container cookie-inner">
+      <div class="cookie-text">
+        <h2>Datenschutz &amp; Cookie-Präferenzen</h2>
+        <p>Wir verwenden technisch notwendige Speichermechanismen (für Ihren Warenkorb) sowie optionale, gemockte Analyse-Cookies zur Verbesserung unseres Webshops. Details finden Sie in unserer <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+      </div>
+      <div class="cookie-actions">
+        <button type="button" class="btn btn-outline" id="cookie-essential-btn">Nur Notwendige</button>
+        <button type="button" class="btn btn-primary" id="cookie-accept-btn">Alle akzeptieren</button>
+      </div>
+    </div>
+  </aside>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

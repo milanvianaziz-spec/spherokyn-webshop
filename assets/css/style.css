@@ -1,8 +1,3 @@
-/* ==========================================================================
-   Spherokyn GmbH – Hyper Globe OS Webshop
-   WCAG 2.2 AA konformes Stylesheet
-   ========================================================================== */
-
 @font-face {
   font-display: swap;
   font-family: 'Inter';
@@ -57,13 +52,13 @@
   --bg-dark: #0b1324;
   --bg-dark-elevated: #13203b;
 
-  --text-main: #0f172a;       /* Kontrast auf #ffffff: 17.8:1 */
-  --text-muted: #334155;      /* Kontrast auf #ffffff: 10.3:1 */
-  --text-on-dark: #f8fafc;    /* Kontrast auf #0b1324: 18.2:1 */
-  --text-cyan-dark: #38bdf8;  /* Kontrast auf #0b1324: 9.6:1 */
+  --text-main: #0f172a;
+  --text-muted: #334155;
+  --text-on-dark: #f8fafc;
+  --text-cyan-dark: #38bdf8;
 
-  --primary: #0369a1;         /* Kontrast mit weißem Text: 5.9:1 */
-  --primary-hover: #075985;   /* Kontrast mit weißem Text: 7.4:1 */
+  --primary: #0369a1;
+  --primary-hover: #075985;
 
   --border-light: #cbd5e1;
   --focus-ring: #0284c7;
@@ -698,12 +693,13 @@ img, video, svg {
   border-bottom: none;
 }
 
-.notice-box {
-  background-color: var(--bg-alt);
-  border-left: 4px solid var(--primary);
-  padding: 1rem 1.25rem;
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  margin-bottom: 1.75rem;
+.legal-block ul {
+  padding-left: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.legal-block li {
+  margin-bottom: 0.55rem;
 }
 
 .imprint-list {
@@ -898,6 +894,12 @@ img, video, svg {
   border-bottom: 1px solid var(--border-light);
 }
 
+.cart-remove-btn {
+  margin-left: 0.5rem;
+  padding: 0.25rem 0.65rem;
+  min-height: 36px;
+}
+
 .cart-summary {
   background-color: var(--bg-alt);
   padding: 1rem;
@@ -1041,8 +1043,7 @@ img, video, svg {
   color: #cbd5e1;
 }
 
-.footer-note {
-  font-size: 0.825rem;
+.footer-bottom p {
   margin-bottom: 0;
 }
 

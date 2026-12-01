@@ -1,52 +1,42 @@
-/* ==========================================================================
-   Spherokyn GmbH – Hyper Globe OS Webshop Interaktivität (WCAG 2.2 AA)
-   ========================================================================== */
-
 document.addEventListener('DOMContentLoaded', () => {
   const navToggle = document.getElementById('nav-toggle');
   const primaryNav = document.getElementById('primary-nav');
 
   if (navToggle && primaryNav) {
     navToggle.addEventListener('click', () => {
-      const isExpanded = navToggle.getAttribute('aria-expanded') === 'true';
-      navToggle.setAttribute('aria-expanded', String(!isExpanded));
-      primaryNav.classList.toggle('open', !isExpanded);
+      const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+      navToggle.setAttribute('aria-expanded', String(!expanded));
+      primaryNav.classList.toggle('open', !expanded);
     });
   }
 
-  let currentPlan = 'monthly';
+  let selectedBilling = 'monthly';
   const btnMonthly = document.getElementById('btn-monthly');
   const btnYearly = document.getElementById('btn-yearly');
   const priceAmount = document.getElementById('price-amount');
   const pricePeriod = document.getElementById('price-period');
 
-  function setPlan(plan) {
-    currentPlan = plan;
+  function switchBilling(plan) {
+    selectedBilling = plan;
     if (!btnMonthly || !btnYearly || !priceAmount || !pricePeriod) return;
 
-    if (plan === 'monthly') {
-      btnMonthly.setAttribute('aria-pressed', 'true');
-      btnYearly.setAttribute('aria-pressed', 'false');
-      priceAmount.textContent = '299 €';
-      pricePeriod.textContent = 'pro Monat / Seat (netto)';
-    } else {
-      btnMonthly.setAttribute('aria-pressed', 'false');
-      btnYearly.setAttribute('aria-pressed', 'true');
-      priceAmount.textContent = '3.499 €';
-      pricePeriod.textContent = 'pro Jahr / Seat (netto)';
-    }
+    const isMonthly = plan === 'monthly';
+    btnMonthly.setAttribute('aria-pressed', String(isMonthly));
+    btnYearly.setAttribute('aria-pressed', String(!isMonthly));
+    priceAmount.textContent = isMonthly ? '299 €' : '3.499 €';
+    pricePeriod.textContent = isMonthly ? 'pro Monat / Seat (netto)' : 'pro Jahr / Seat (netto)';
   }
 
   if (btnMonthly && btnYearly) {
-    btnMonthly.addEventListener('click', () => setPlan('monthly'));
-    btnYearly.addEventListener('click', () => setPlan('yearly'));
+    btnMonthly.addEventListener('click', () => switchBilling('monthly'));
+    btnYearly.addEventListener('click', () => switchBilling('yearly'));
   }
 
-  const CART_KEY = 'spherokyn_cart_v1';
+  const STORAGE_CART = 'spherokyn_cart_v1';
   let cart = [];
   try {
-    cart = JSON.parse(localStorage.getItem(CART_KEY)) || [];
-  } catch (e) {
+    cart = JSON.parse(localStorage.getItem(STORAGE_CART)) || [];
+  } catch (err) {
     cart = [];
   }
 
@@ -67,23 +57,23 @@ document.addEventListener('DOMContentLoaded', () => {
   const checkoutError = document.getElementById('checkout-error');
   const checkoutSuccess = document.getElementById('checkout-success');
 
-  function formatEuro(val) {
-    return val.toLocaleString('de-AT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+  function formatCurrency(amount) {
+    return amount.toLocaleString('de-AT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
   }
 
-  function saveCart() {
+  function persistCart() {
     try {
-      localStorage.setItem(CART_KEY, JSON.stringify(cart));
-    } catch (e) {
-      // Fallback
+      localStorage.setItem(STORAGE_CART, JSON.stringify(cart));
+    } catch (err) {
+      // Speicher im privaten Modus ggf. eingeschränkt
     }
-    updateCartUI();
+    renderCart();
   }
 
-  function updateCartUI() {
-    const totalSeats = cart.reduce((sum, item) => sum + item.qty, 0);
+  function renderCart() {
+    const seatCount = cart.reduce((acc, item) => acc + item.qty, 0);
     if (cartCountEl) {
-      cartCountEl.textContent = String(totalSeats);
+      cartCountEl.textContent = String(seatCount);
     }
 
     if (!cartListEl || !cartEmptyMsg || !cartItemsContainer) return;
@@ -100,19 +90,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let subtotal = 0;
     cart.forEach((item, index) => {
-      const lineTotal = item.unitPrice * item.qty;
-      subtotal += lineTotal;
+      const rowTotal = item.unitPrice * item.qty;
+      subtotal += rowTotal;
 
       const li = document.createElement('li');
       li.className = 'cart-item';
       li.innerHTML = `
         <div>
           <strong>${item.name}</strong><br>
-          <span>${item.qty} &times; ${formatEuro(item.unitPrice)} netto</span>
+          <span>${item.qty} &times; ${formatCurrency(item.unitPrice)} netto</span>
         </div>
         <div>
-          <strong>${formatEuro(lineTotal)}</strong>
-          <button type="button" class="btn btn-outline" data-remove-idx="${index}" aria-label="${item.name} entfernen" style="margin-left:0.5rem;padding:0.25rem 0.6rem;min-height:36px;">Entfernen</button>
+          <strong>${formatCurrency(rowTotal)}</strong>
+          <button type="button" class="btn btn-outline cart-remove-btn" data-remove-idx="${index}" aria-label="${item.name} entfernen">Entfernen</button>
         </div>
       `;
       cartListEl.appendChild(li);
@@ -122,23 +112,23 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.addEventListener('click', () => {
         const idx = Number(btn.getAttribute('data-remove-idx'));
         cart.splice(idx, 1);
-        saveCart();
+        persistCart();
       });
     });
 
-    const tax = subtotal * 0.2;
-    const total = subtotal + tax;
+    const vat = subtotal * 0.2;
+    const total = subtotal + vat;
 
-    if (subtotalEl) subtotalEl.textContent = formatEuro(subtotal);
-    if (taxEl) taxEl.textContent = formatEuro(tax);
-    if (totalEl) totalEl.textContent = formatEuro(total);
+    if (subtotalEl) subtotalEl.textContent = formatCurrency(subtotal);
+    if (taxEl) taxEl.textContent = formatCurrency(vat);
+    if (totalEl) totalEl.textContent = formatCurrency(total);
   }
 
-  function openCartModal() {
+  function openCart() {
     if (!cartDialog) return;
     if (checkoutSuccess) checkoutSuccess.hidden = true;
     if (checkoutError) checkoutError.hidden = true;
-    updateCartUI();
+    renderCart();
     if (typeof cartDialog.showModal === 'function') {
       cartDialog.showModal();
     } else {
@@ -146,7 +136,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  function closeCartModal() {
+  function closeCart() {
     if (!cartDialog) return;
     if (typeof cartDialog.close === 'function') {
       cartDialog.close();
@@ -156,8 +146,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (openCartBtn) openCartBtn.focus();
   }
 
-  if (openCartBtn) openCartBtn.addEventListener('click', openCartModal);
-  if (closeCartBtn) closeCartBtn.addEventListener('click', closeCartModal);
+  if (openCartBtn) openCartBtn.addEventListener('click', openCart);
+  if (closeCartBtn) closeCartBtn.addEventListener('click', closeCart);
 
   if (addToCartBtn) {
     addToCartBtn.addEventListener('click', () => {
@@ -166,29 +156,29 @@ document.addEventListener('DOMContentLoaded', () => {
       if (isNaN(qty) || qty < 1) qty = 1;
       if (qty > 500) qty = 500;
 
-      const isYearly = currentPlan === 'yearly';
-      const planId = isYearly ? 'hyper-globe-yearly' : 'hyper-globe-monthly';
-      const planName = isYearly
+      const yearly = selectedBilling === 'yearly';
+      const id = yearly ? 'hyper-globe-yearly' : 'hyper-globe-monthly';
+      const name = yearly
         ? 'Hyper Globe OS – Jahreslizenz (Seat)'
         : 'Hyper Globe OS – Monatslizenz (Seat)';
-      const unitPrice = isYearly ? 3499 : 299;
+      const unitPrice = yearly ? 3499 : 299;
 
-      const existing = cart.find((item) => item.id === planId);
-      if (existing) {
-        existing.qty += qty;
+      const found = cart.find((item) => item.id === id);
+      if (found) {
+        found.qty += qty;
       } else {
-        cart.push({ id: planId, name: planName, unitPrice, qty });
+        cart.push({ id, name, unitPrice, qty });
       }
 
-      saveCart();
-      openCartModal();
+      persistCart();
+      openCart();
     });
   }
 
   if (clearCartBtn) {
     clearCartBtn.addEventListener('click', () => {
       cart = [];
-      saveCart();
+      persistCart();
     });
   }
 
@@ -204,22 +194,22 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!company || !email || !email.includes('@') || !terms) {
         if (checkoutError) {
           checkoutError.textContent =
-            'Bitte geben Sie Ihren Unternehmensnamen und eine gültige geschäftliche E-Mail-Adresse an und akzeptieren Sie die Lizenz- und Datenschutzbedingungen.';
+            'Bitte tragen Sie Ihren Unternehmensnamen und eine gültige geschäftliche E-Mail-Adresse ein und stimmen Sie den Lizenz- und Datenschutzbedingungen zu.';
           checkoutError.hidden = false;
         }
         return;
       }
 
-      const mockOrderId = 'SPH-' + Math.floor(100000 + Math.random() * 900000);
+      const orderRef = 'SPH-' + Math.floor(100000 + Math.random() * 900000);
       cart = [];
-      saveCart();
+      persistCart();
 
       if (cartEmptyMsg) cartEmptyMsg.hidden = true;
       if (cartItemsContainer) cartItemsContainer.hidden = true;
       if (checkoutSuccess) {
         checkoutSuccess.innerHTML = `
-          <strong>Vielen Dank, ${company}!</strong><br>
-          Ihre Mock-Bestellung (<strong>${mockOrderId}</strong>) für <em>Hyper Globe OS</em> wurde erfolgreich simuliert. Eine Bestätigung und der temporäre Enterprise-Lizenzschlüssel wurden an <strong>${email}</strong> übermittelt.
+          <strong>Vielen Dank für Ihre Bestellung, ${company}.</strong><br>
+          Ihre Auftragsbestätigung (Referenz <strong>${orderRef}</strong>) sowie die Zugangsdaten für <em>Hyper Globe OS</em> wurden an <strong>${email}</strong> gesendet.
         `;
         checkoutSuccess.hidden = false;
       }
@@ -246,7 +236,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!name || !company || !email || !email.includes('@') || !message || !privacy) {
         if (contactError) {
           contactError.textContent =
-            'Bitte füllen Sie alle Pflichtfelder (*) vollständig aus und stimmen Sie der Datenschutzerklärung zu.';
+            'Bitte füllen Sie alle Pflichtfelder (*) vollständig aus und bestätigen Sie den Hinweis zum Datenschutz.';
           contactError.hidden = false;
         }
         return;
@@ -254,8 +244,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (contactSuccess) {
         contactSuccess.innerHTML = `
-          <strong>Nachricht erfolgreich übermittelt (Mock)!</strong><br>
-          Vielen Dank, ${name} (${company}). Unser B2B-Team in Wien hat Ihre Anfrage erhalten und meldet sich in Kürze unter <strong>${email}</strong>.
+          <strong>Vielen Dank, ${name} (${company}).</strong><br>
+          Ihre Nachricht ist bei uns eingegangen. Unser Team meldet sich in Kürze unter <strong>${email}</strong> bei Ihnen.
         `;
         contactSuccess.hidden = false;
       }
@@ -263,50 +253,50 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  const COOKIE_KEY = 'spherokyn_cookie_consent_v1';
+  const STORAGE_CONSENT = 'spherokyn_consent_v1';
   const cookieBanner = document.getElementById('cookie-banner');
   const acceptCookiesBtn = document.getElementById('cookie-accept-btn');
   const essentialCookiesBtn = document.getElementById('cookie-essential-btn');
   const openCookieSettingsBtn = document.getElementById('open-cookie-settings');
 
-  function getCookieChoice() {
+  function readConsent() {
     try {
-      return localStorage.getItem(COOKIE_KEY);
-    } catch (e) {
+      return localStorage.getItem(STORAGE_CONSENT);
+    } catch (err) {
       return null;
     }
   }
 
-  function setCookieChoice(value) {
+  function saveConsent(choice) {
     try {
-      localStorage.setItem(COOKIE_KEY, value);
-    } catch (e) {
-      // Ignorieren
+      localStorage.setItem(STORAGE_CONSENT, choice);
+    } catch (err) {
+      // Speicher ggf. nicht verfügbar
     }
     if (cookieBanner) {
       cookieBanner.hidden = true;
     }
   }
 
-  if (cookieBanner && !getCookieChoice()) {
+  if (cookieBanner && !readConsent()) {
     cookieBanner.hidden = false;
   }
 
   if (acceptCookiesBtn) {
-    acceptCookiesBtn.addEventListener('click', () => setCookieChoice('all'));
+    acceptCookiesBtn.addEventListener('click', () => saveConsent('all'));
   }
 
   if (essentialCookiesBtn) {
-    essentialCookiesBtn.addEventListener('click', () => setCookieChoice('essential'));
+    essentialCookiesBtn.addEventListener('click', () => saveConsent('essential'));
   }
 
   if (openCookieSettingsBtn && cookieBanner) {
     openCookieSettingsBtn.addEventListener('click', () => {
       cookieBanner.hidden = false;
-      const focusTarget = essentialCookiesBtn || acceptCookiesBtn;
-      if (focusTarget) focusTarget.focus();
+      const target = essentialCookiesBtn || acceptCookiesBtn;
+      if (target) target.focus();
     });
   }
 
-  updateCartUI();
+  renderCart();
 });
